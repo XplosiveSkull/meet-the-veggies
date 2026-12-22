@@ -779,13 +779,13 @@ const whereGrow=whereGrowGame($,library,say,(text,which)=>{
  if(text)speakWord(text,which);
  else window.speechSynthesis?.cancel();
 },()=>garden.sorted());
-// The sticker page arranges the same discovery stamps across twenty little
-// pots, and a pot still empty opens that friend's page.
+// The sticker page arranges the same discovery stamps across the painted pots,
+// and a pot still empty opens that friend's page.
 const pots=gardenPots($,library,say,id=>garden.hasStamp(id),i=>{
  select(i,false,true);
  if(compact.matches)window.scrollTo(0,0);
 });
-// The learning journey turns the twenty friends into a course of lessons, each
+// The learning journey turns all twenty-eight friends into lessons, each
 // with four steps the book already offers. It only shows the way; no page is
 // ever shut.
 const course=learningCourse($,library,say,(text,which)=>{

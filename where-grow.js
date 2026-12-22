@@ -1,9 +1,8 @@
 'use strict';
 
-// Four shuffled growing-place rounds: two underground vegetables and the
-// two clear vine growers in the book.
+// Four shuffled rounds contrast vegetables growing in soil with those above it.
 function whereGrowGame($,lib,say,onSpeak,onDone){
- const ROUNDS=4,SOIL=[0,1,3,7,9,12,17,20,21,22],VINE=[8,10,19,23];
+ const ROUNDS=4,SOIL=[0,1,3,7,9,12,17],ABOVE=[2,4,5,6,8,10,11,13,14,15,16,18,19,20,21,22,23,24,25,26,27];
  const dialog=$('where-grow'),play=$('where-play'),score=$('where-score');
  const picture=$('where-picture'),choices=[...$('where-choices').querySelectorAll('.where-choice')];
  let round=0,correct=0,picked=false,turn=[],lastResult=null,timer;
@@ -22,7 +21,7 @@ function whereGrowGame($,lib,say,onSpeak,onDone){
  function paintChoices(){
   const w=say();
   for(const button of choices){
-   const label=button.dataset.place==='soil'?w.whereSoil:w.whereVine;
+   const label=button.dataset.place==='soil'?w.whereSoil:w.whereAbove;
    button.querySelector('span').textContent=label;
    button.setAttribute('aria-label',label);
   }
@@ -55,7 +54,7 @@ function whereGrowGame($,lib,say,onSpeak,onDone){
  }
  function feedback(result){
   const w=say(),item=result.item;
-  const place=item.place==='soil'?w.whereSoilPhrase:w.whereVinePhrase;
+  const place=item.place==='soil'?w.whereSoilPhrase:w.whereAbovePhrase;
   return fill(result.right?w.whereRight:w.whereWrong,{name:lib[item.id].name[lang],place});
  }
  function answer(button){
@@ -91,8 +90,8 @@ function whereGrowGame($,lib,say,onSpeak,onDone){
   clearTimeout(timer);
   round=correct=0;picked=false;lastResult=null;
   const soil=shuffle([...SOIL]).slice(0,2).map(id=>({id,place:'soil'}));
-  const vine=shuffle([...VINE]).slice(0,2).map(id=>({id,place:'vine'}));
-  turn=shuffle([...soil,...vine]);
+  const above=shuffle([...ABOVE]).slice(0,2).map(id=>({id,place:'above'}));
+  turn=shuffle([...soil,...above]);
   play.hidden=false;score.hidden=true;
   showRound();
  }

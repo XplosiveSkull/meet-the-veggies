@@ -1,6 +1,6 @@
 'use strict';
 
-// The garden's sticker page: twenty little painted pots stand on two paper
+// The garden's sticker page: twenty-eight painted pots stand on two paper
 // shelves. A pot holds the friend whose discovery stamp has been earned, and
 // the child can pick a sticker up and set it down on another pot. The pots
 // still empty are not locked: tapping one opens that friend's page.
@@ -12,17 +12,17 @@ function gardenPots($,lib,say,hasStamp,onPick){
  let slots=load(),pots=[],picked=-1,drag=null,flying=null,suppress=false;
 
  // The arrangement is a list of the vegetable standing on each pot, so a saved
- // list must be a full set of the friends with none missing or repeated.
+ // list must be a complete set of the friends with none missing or repeated.
  function load(){
   let saved=null;
   try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch{return order()}
-  if(!Array.isArray(saved)||saved.length!==lib.length)return order();
+  if(!Array.isArray(saved)||saved.length>lib.length)return order();
   const seen=new Set();
   for(const n of saved){
    if(!Number.isInteger(n)||n<0||n>=lib.length||seen.has(n))return order();
    seen.add(n);
   }
-  return saved.slice();
+  return (()=>{const migrated=[...saved,...order().filter(n=>!seen.has(n))];if(migrated.length!==saved.length){try{localStorage.setItem(KEY,JSON.stringify(migrated))}catch{}}return migrated})();
  }
  function store(){try{localStorage.setItem(KEY,JSON.stringify(slots))}catch{}}
 

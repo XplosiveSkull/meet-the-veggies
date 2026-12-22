@@ -319,97 +319,39 @@ function sketchDetails(c,pen){
       }
     };
   }
-  // A cut face for the later friends, drawn from the same cutaway palette and
-  // shape as the painted plates, so the page and its painting agree.
-  function cutFace(q,t,k,o){
+  // The animated cutaways borrow their botanical print from the same plate
+  // painter, then pulse gently as the character opens to show it.
+  function cutFace(q,t,k,id){
     q.arms+=.3*k;
     q.stretch-=.018*k;
     q.insideBody=()=>at(100,170,-.03,k,k,()=>{
-      ellipse(0,0,60,54,grad(-26,-48,24,48,...o.skin),o.edge,1.75);
-      if(o.rings){
-        for(let j=0;j<o.rings;j++){
-          ellipse(0,0,48-j*8.6,43-j*7.6,null,o.ringColor,1.4);
-        }
-      }else{
-        ellipse(0,0,46,40,grad(-18,-34,18,34,...o.core),null);
-        for(let j=0;j<o.seeds;j++){
-          const a=j*tau/o.seeds,r=o.seedR||22;
-          const u=pop(t,.9+j*.06,.3);
-          seed(cos(a)*r,sin(a)*r*.86,u*.95,a+1.15);
-        }
-      }
-      if(o.florets){
-        for(const [fx,fy,fr] of [[-16,-14,17],[14,-16,16],[0,10,17],[20,6,13],[-20,8,14]]){
-          ellipse(fx,fy,fr,fr*.9,grad(fx-6,fy-fr,fx+5,fy+fr,o.core[0],o.core[1]),o.edge,1.2);
-        }
-      }
-      if(o.band){
-        for(let j=0;j<3;j++){
-          const u=pop(t,1.24+j*.22,.4);
-          if(!u)continue;
-          ellipse(-22+j*22,-30+sin(j*2)*6,12*u,7*u,o.band[0],o.band[1],1,j*.24);
-        }
-      }
-      arc(0,0,44,-2.42,-1.72,ivory,2.4);
+      veggieArt.cut(c,id,1.52);
+      arc(0,0,43,-2.42,-1.72,ivory,2.1+.35*sin(t*2.4));
+      twinkle(28*cos(t*1.5),24*sin(t*1.5),t-2.1);
     });
   }
-  function potatoCutPage(q,t,k){
-    cutFace(q,t,k,{skin:['#fdf6e0','#efe0bd','#b08049'],edge:'#6b4a24',rings:5,ringColor:'#d3b98a'});
-  }
-  function cucumberCutPage(q,t,k){
-    cutFace(q,t,k,{skin:['#f6fce0','#dceba6','#6f9c34'],edge:'#2f5719',core:['#f4fcd8','#c6dd8a'],seedR:20,seeds:6,band:['#fffef0','#a8bf63']});
-  }
-  function cabbageCutPage(q,t,k){
-    cutFace(q,t,k,{skin:['#fdfee6','#e6efb6','#8fb843'],edge:'#3a5e1e',rings:5,ringColor:'#b1c97f'});
-  }
-  function cauliflowerCutPage(q,t,k){
-    cutFace(q,t,k,{skin:['#fffefa','#f3e9cd','#bda76c'],edge:'#8a7238',florets:true,core:['#fffdf2','#e2d1a8'],band:['#cfe08c','#5f8b34']});
-  }
-  function pumpkinCut(q,t,k){
-    cutFace(q,t,k,{skin:['#ffd88a','#f0a13a','#b55310'],edge:'#7a3c10',rings:4,ringColor:'#c9772a'});
-  }
-  function beetrootCut(q,t,k){
-    cutFace(q,t,k,{skin:['#f2a7bc','#c44361','#5b1730'],edge:'#481027',rings:5,ringColor:'#8c2140'});
-  }
-  function okraCut(q,t,k){
-    q.arms+=.26*k;
-    q.insideBody=()=>at(100,170,0,k,k,()=>{
-      const star=new Path2D();
-      for(let j=0;j<10;j++){
-        const a=j*tau/10-.3,r=j%2?30:44;
-        const px=cos(a)*r,py=sin(a)*r*.96;
-        j?star.lineTo(px,py):star.moveTo(px,py);
-      }
-      star.closePath();
-      paint(star,grad(-26,-30,24,30,'#f4fad6','#d8e8a2','#a9c463'),'#2c5219',1.8);
-      for(let j=0;j<10;j++){
-        const a=j*tau/10,d=11+(j%2)*9;
-        const u=pop(t,.98+j*.06,.3);
-        ellipse(cos(a)*d,sin(a)*d*.9,4*u,4.6*u,'#fdfef0','#6f8f35',.95,a);
-      }
-      ellipse(0,0,5.4,4.8,'#f6fbe0','#6f8f35',1);
-    });
-  }
-  function gourdCut(q,t,k){
-    cutFace(q,t,k,{skin:['#fdfef4','#e2ecbe','#8aa866'],edge:'#476b38',rings:3,ringColor:'#a9c083',band:['#fdfef0','#a58b52']});
-  }
-  function spinachCutPage(q,t,k){
-    cutFace(q,t,k,{skin:['#e8f3b6','#b4d873','#4d7f2b'],edge:'#2f5719',rings:4,ringColor:'#86ad48'});
-  }
-  function drumstickCutPage(q,t,k){
-    cutFace(q,t,k,{skin:['#f3f9d9','#cfe18f','#6f9c3d'],edge:'#3f6a23',core:['#fbfde8','#e3ecb7'],seedR:16,seeds:3,band:['#f2f6d8','#a9a06a']});
-  }
-  function chilliCutPage(q,t,k){
-    cutFace(q,t,k,{skin:['#e2f5a0','#a1cf53','#3f7a24'],edge:'#2c5717',core:['#f8fddc','#d6e8a4'],seedR:14,seeds:5,band:['#fffcd8','#cfd08a']});
-  }
-  function bitterGourdCutPage(q,t,k){
-    cutFace(q,t,k,{skin:['#e9f4b8','#b2d373','#4b7f2c'],edge:'#2f5719',core:['#f7fce4','#d3e6a0'],seedR:18,seeds:6,band:['#f6f8e0','#a9a970']});
-  }
+  function potatoCutPage(q,t,k){cutFace(q,t,k,12)}
+  function cucumberCutPage(q,t,k){cutFace(q,t,k,13)}
+  function cabbageCutPage(q,t,k){cutFace(q,t,k,14)}
+  function cauliflowerCutPage(q,t,k){cutFace(q,t,k,15)}
+  function pumpkinCut(q,t,k){cutFace(q,t,k,16)}
+  function beetrootCut(q,t,k){cutFace(q,t,k,17)}
+  function okraCut(q,t,k){cutFace(q,t,k,18)}
+  function gourdCut(q,t,k){cutFace(q,t,k,19)}
+  function spinachCutPage(q,t,k){cutFace(q,t,k,20)}
+  function drumstickCutPage(q,t,k){cutFace(q,t,k,21)}
+  function chilliCutPage(q,t,k){cutFace(q,t,k,22)}
+  function bitterGourdCutPage(q,t,k){cutFace(q,t,k,23)}
+  function ridgeGourdCutPage(q,t,k){cutFace(q,t,k,24)}
+  function snakeGourdCutPage(q,t,k){cutFace(q,t,k,25)}
+  function clusterBeansCutPage(q,t,k){cutFace(q,t,k,26)}
+  function broadBeansCutPage(q,t,k){cutFace(q,t,k,27)}
   const reveals=[sunshine,openCoat,tinyTree,sweetHeart,hoops,seedHeart,
     leafFans,concertina,chambers,onionRings,countPeas,cornRows,
     potatoCutPage,cucumberCutPage,cabbageCutPage,cauliflowerCutPage,
     pumpkinCut,beetrootCut,okraCut,gourdCut,
-    spinachCutPage,drumstickCutPage,chilliCutPage,bitterGourdCutPage];
+    spinachCutPage,drumstickCutPage,chilliCutPage,bitterGourdCutPage,
+    ridgeGourdCutPage,snakeGourdCutPage,clusterBeansCutPage,broadBeansCutPage];
   function inside(q,t,i){
     const k=hold(t,.28,.73,4.77,.73);
     const surprise=arch(t,.61,.71),nod=arch(t,3.13,.53);
@@ -437,7 +379,8 @@ function sketchDetails(c,pen){
     [96,108,-.2,1.15],[86,69,-.16,1.08],[102,75,.15,1.13],
     [101,118,-.1,1.08],[101,82,.06,1.1],[100,104,-.06,1.12],[101,102,.04,1.12],
     [101,86,-.04,1.1],[101,86,-.03,1.08],[101,62,.02,1.08],[101,66,.03,1.09],
-    [101,80,-.02,1.06],[101,70,.02,1.1],[101,86,-.03,1.04],[101,82,.03,1.08]
+    [101,80,-.02,1.06],[101,70,.02,1.1],[101,86,-.03,1.04],[101,82,.03,1.08],
+    [101,82,-.03,1.08],[101,80,.02,1.09],[101,94,-.08,1.06],[101,78,.02,1.08]
   ];
   function chefHat(i,t,wobble=0){
     const [x,y,a,scale]=cooks[i],s=ease(t,.02,.42)*(1+.069*settle(t,.44))*scale;

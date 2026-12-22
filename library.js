@@ -41,7 +41,7 @@ const words={
   speech:'ta-IN',rate:.87,
   seed:'விதை',cutting:'துண்டு',root:'வேர்',sprout:'முளை',shoot:'தளிர்',flower:'பூ',
   yum:['கருக்!','சுர்!','கருக்!','ஆஹா!','ஆஹா!','ஆஹா!','மொறு!','சுர்!','சாறு!','ஆஹா!','இனிப்பு!','பட்!',
-   'ஆஹா!','சாறு!','மொறு!','ஆஹா!','இனிப்பு!','சடக்!','மொறு!','சுர்!','ஆஹா!','சாறு!','சடக்!','சுர்!'],
+   'ஆஹா!','சாறு!','மொறு!','ஆஹா!','இனிப்பு!','சடக்!','மொறு!','சுர்!','ஆஹா!','சாறு!','சடக்!','சுர்!','மொறு!','சாறு!','மொறு!','மெது!'],
   speak:'ta-IN',
   quizPlay:'விளையாடு',
   quizTitle:'காய்கறியைக் கண்டுபிடி',
@@ -90,9 +90,9 @@ const words={
    whereAsk:'{name} எங்கே வளரும்?',
    whereChoices:'வளரும் இடத்தைத் தேர்ந்தெடு',
    whereSoil:'மண்ணில்',
-   whereVine:'கொடியில்',
+   whereAbove:'மண்ணுக்கு மேலே',
    whereSoilPhrase:'மண்ணில்',
-   whereVinePhrase:'கொடியில்',
+   whereAbovePhrase:'மண்ணுக்கு மேலே',
    whereRight:'சரி! {name} {place} வளரும்.',
    whereWrong:'இது {name}. இது {place} வளரும்.',
    whereAgain:'மீண்டும் விளையாடு',
@@ -143,7 +143,7 @@ const words={
   courseCount:'{total}-இல் {n} பாடங்கள் முடிந்தன',
   courseNext:'அடுத்த பாடம்',
   courseBack:'பாடங்கள்',
-  courseUnits:['முதல் அடிகள்','தோட்டத்தின் நடுவே','வண்ண நண்பர்கள்','தோட்டத்தின் நுனியில்','சமையலறை நண்பர்கள்'],
+  courseUnits:['முதல் அடிகள்','தோட்டத்தின் நடுவே','வண்ண நண்பர்கள்','தோட்டத்தின் நுனியில்','புதிய தோட்ட நண்பர்கள்','காய் நண்பர்கள்'],
   courseLesson:'பாடம் {n} / {total}',
   courseRow:'பாடம் {n}: {name}',
   courseStepListen:'கதை கேள்',
@@ -184,7 +184,7 @@ const words={
   findings:['நடுப்பகுதி','சிவப்புச் சட்டை','கிளைகள்','ஆரஞ்சுச் சதை','வளையங்கள்',
    'விதைகள்','அடுக்குகள்','இளஞ்சிவப்பு மேல்','அறைகள்','வளையங்கள்','பட்டாணி','மணி',
    'கண்கள்','விதை வரிசை','இலை அடுக்கு','சிறு மொட்டு','தட்டை விதைகள்','சிவப்பு வளையம்',
-   'நட்சத்திர வெட்டு','வெள்ளைச் சதை','இலை நரம்பு','மூன்று விதைகள்','சிறு விதைகள்','மேடுகள்']
+   'நட்சத்திர வெட்டு','வெள்ளைச் சதை','இலை நரம்பு','மூன்று விதைகள்','சிறு விதைகள்','மேடுகள்','மேடுள்ள தோல்','நீண்ட வளைவு','கொத்துக் காய்கள்','பெரிய விதைகள்']
  },
  en:{
   title:'Meet the Veggies',subtitle:'Veggie Boogie',
@@ -218,7 +218,7 @@ const words={
   speech:'en-US',rate:.95,
   seed:'seed',cutting:'cutting',root:'root',sprout:'sprout',shoot:'shoot',flower:'flower',
   yum:['Crunch!','Zing!','Crunch!','Mmm!','Mmm!','Mmm!','Crisp!','Zing!','Juicy!','Mmm!','Sweet!','Pop!',
-   'Mmm!','Juicy!','Crisp!','Mmm!','Sweet!','Snap!','Crisp!','Sip!','Mmm!','Juicy!','Snap!','Zing!'],
+   'Mmm!','Juicy!','Crisp!','Mmm!','Sweet!','Snap!','Crisp!','Sip!','Mmm!','Juicy!','Snap!','Zing!','Crunch!','Juicy!','Snap!','Mmm!'],
   speak:'en-US',
   quizPlay:'Play',
   quizTitle:'Name that veggie',
@@ -267,9 +267,9 @@ const words={
    whereAsk:'Where does {name} grow?',
    whereChoices:'Choose where it grows',
    whereSoil:'In the soil',
-   whereVine:'On a vine',
+   whereAbove:'Above the soil',
    whereSoilPhrase:'in the soil',
-   whereVinePhrase:'on a vine',
+   whereAbovePhrase:'above the soil',
    whereRight:'That’s right! {name} grows {place}.',
    whereWrong:'This is {name}. It grows {place}.',
    whereAgain:'Play again',
@@ -320,7 +320,7 @@ const words={
   courseCount:'{n} of {total} lessons done',
   courseNext:'Next lesson',
   courseBack:'Lessons',
-  courseUnits:['First steps','Around the garden','Colourful friends','Far end of the garden'],
+  courseUnits:['First steps','Around the garden','Colourful friends','Far end of the garden','New garden friends','Pods and gourds'],
   courseLesson:'Lesson {n} of {total}',
   courseRow:'Lesson {n}: {name}',
   courseStepListen:'Hear the story',
@@ -348,7 +348,7 @@ const words={
   certOpen:'Certificate',
   certKicker:'Learning journey',
   certTitle:'Certificate',
-  certLine:'for learning all twenty veggie friends',
+  certLine:'for learning all twenty-eight veggie friends',
   certNameHint:'Write your name here',
   certDate:'Given on {date}',
   certSave:'Save',
@@ -361,7 +361,7 @@ const words={
   findings:['core','red coat','branches','orange flesh','rings',
    'seeds','layers','pink top','chambers','rings','peas','kernel',
    'eyes','seed row','leaf layers','little buds','flat seeds','deep ring',
-   'star cut','pale flesh','leaf veins','three seeds','tiny seeds','bumps']
+   'star cut','pale flesh','leaf veins','three seeds','tiny seeds','bumps','ridged skin','curving gourd','clustered pods','large beans']
  }
 };
 const library=[
@@ -671,5 +671,57 @@ const southFriends=[
    en:'Fry me with a pinch of salt|for a crisp bitter gourd chip!'}]]
 ].map(([name,accent,help,above,below,pages])=>({name,accent,help,above,below,pages}));
 library.push(...southFriends);
+// Four friends with distinctive above-ground pods, leaves and climbing habits.
+const climbingFriends=[
+ [{ta:'பீர்க்கங்காய்',en:'Ridge Gourd'},'#6b9638',3,
+  {ta:'கொடி',en:'vine'},{ta:'மேடு',en:'ridge'},[
+  {ta:'என் கொடி பந்தலில் படரும்.|நீண்ட மேடுள்ள காய் தொங்கும்.',
+   en:'My vine climbs along a trellis.|A long ridged gourd hangs below.'},
+  {ta:'என் தோலில் நீளமான மேடுகள்.|உள்ளே மென்மையான சதை, விதைகள்.',
+   en:'Long ridges run down my skin.|Soft flesh and seeds hide inside.'},
+  {ta:'என் நார்ச்சத்து நிறைந்த சதை|உணவில் காய்கறி சேர்க்கும்.',
+   en:'My tender, fibre-rich flesh|adds a vegetable to your meal.'},
+  {ta:'என் சுவை மென்மையாக இருக்கும்.|மசாலாவை நன்றாக உறிஞ்சுவேன்.',
+   en:'I taste mild and tender.|I soak up the spices around me.'},
+  {ta:'என் மேடுள்ள தோலை உரி.|கூட்டில் அல்லது பொரியலில் சமை.',
+   en:'Peel my ridged skin.|Cook me in kootu or a stir-fry.'}]],
+ [{ta:'புடலங்காய்',en:'Snake Gourd'},'#5b9a52',4,
+  {ta:'கொடி',en:'vine'},{ta:'விதைகள்',en:'seeds'},[
+  {ta:'என் கொடி பந்தலில் ஏறும்.|நீண்ட காய் வளைந்து தொங்கும்.',
+   en:'My vine climbs up a trellis.|A long, curving gourd hangs down.'},
+  {ta:'என் உள்ளே வெளிர் சதை.|தட்டையான விதைகள் வரிசையாக.',
+   en:'Pale flesh hides inside me.|Flat seeds sit in a tidy row.'},
+  {ta:'நான் தண்ணீர் நிறைந்த காய்.|உணவுடன் நாரும் தருவேன்.',
+   en:'I hold lots of water.|I bring fibre to a meal too.'},
+  {ta:'நான் மென்மையாகவும் மெல்லிய|இனிப்புடனும் சுவைப்பேன்.',
+   en:'I taste tender and mild,|with a little sweetness.'},
+  {ta:'என் வட்டத் துண்டுகளை நறுக்கு.|பொரியல் அல்லது கூட்டு செய்.',
+   en:'Slice me into little rings.|Make a stir-fry or kootu.'}]],
+ [{ta:'கொத்தவரை',en:'Cluster Beans'},'#648d42',2,
+  {ta:'கிளை',en:'branch'},{ta:'கொத்து',en:'cluster'},[
+  {ta:'நான் கிளைபிரிந்த செடியில் வளரும்.|பச்சைக் காய்கள் கொத்தாக வரும்.',
+   en:'I grow on a branching bush.|Green pods gather in clusters.'},
+  {ta:'என் மெல்லிய காய்களுக்குள்|சிறு விதைகள் வரிசையாக இருக்கும்.',
+   en:'Tiny seeds line my slim pods|in a neat little row.'},
+  {ta:'என்னிடம் நார்ச்சத்து உண்டு.|அது செரிமானத்துக்கு உதவும்.',
+   en:'I have fibre, which helps|your food move along.'},
+  {ta:'நான் மொறுமொறுப்பாக, சற்று|மண்ணின் சுவையுடன் இருப்பேன்.',
+   en:'I taste crisp, with a gentle|earthy flavour.'},
+  {ta:'என்னை நறுக்கி தேங்காயுடன்|பொரியல் செய்து சாப்பிடு.',
+   en:'Chop me and stir-fry me|with a little coconut.'}]],
+ [{ta:'அவரைக்காய்',en:'Broad Beans'},'#769b4c',1,
+  {ta:'பூ',en:'flower'},{ta:'விதைகள்',en:'seeds'},[
+  {ta:'என் செடி பந்தலில் ஏறும்.|தட்டையான காய்கள் தொங்கும்.',
+   en:'My plant climbs a support.|Broad, flat pods hang down.'},
+  {ta:'என் காயைத் திறந்து பார்.|பெரிய விதைகள் உள்ளே அமரும்.',
+   en:'Open my pod and look.|Big beans sit tucked inside.'},
+  {ta:'என் விதைகளில் புரதம் உண்டு.|உடல் வளர உதவும்.',
+   en:'My beans contain protein|that helps your body grow.'},
+  {ta:'என் விதைகள் மென்மையாகவும்|வெண்ணெய் சுவையுடனும் இருக்கும்.',
+   en:'My beans turn soft and|taste gently buttery.'},
+  {ta:'அவரைக்காய் பொரியல் செய்.|சாம்பாரிலும் என்னைச் சேர்.',
+   en:'Make avarakkai poriyal.|You can add me to sambar too.'}]]
+].map(([name,accent,help,above,below,pages])=>({name,accent,help,above,below,pages}));
+library.push(...climbingFriends);
 const vegName=id=>library[id].name[lang];
 const pageText=(id,topic)=>library[id].pages[topic][lang].replace('|','\n');

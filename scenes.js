@@ -69,7 +69,7 @@ function sketchScenes(c,pen){
   // The lesson page shows germination. Here we meet the fully drawn
   // character in its garden, with its own leaves, arms and feet in motion.
   function grow(q,t,i){
-    const root=[0,1,3,7,9,12,17].includes(i),hanging=[5,8,10,19,23].includes(i);
+    const root=[0,1,3,7,9,12,17].includes(i),hanging=[5,8,10,19,23,24,25,27].includes(i);
     const greet=hold(t,1.3,.52,2.42,.49);
     q.frond=.095*greet*sin(t*7);
     q.wave=.39*greet*sin((t-1.35)*10);
@@ -108,7 +108,7 @@ function sketchScenes(c,pen){
     }
     const emerge=ease(t,0,root?1.18:1.32),buried=1-emerge;
     const depth=[167,147,166,142,148,0,127,165,0,145,0,158,
-      150,140,140,145,0,160,140,0,150,146,140,0][i];
+      150,140,140,145,0,160,140,0,150,146,140,0,0,0,112,0][i];
     const shake=sin(t*11)*buried,leave=1-ease(t,1.62,.74);
     q.clip=true;
     q.lift=-depth*buried;
@@ -139,6 +139,10 @@ function sketchScenes(c,pen){
   // or tossed into the bowl. Each has its own peel, rings, pips or florets.
   function slice(i,x,y,r,angle=0){
     if(r<=.05)return;
+    if(i>=12){
+      at(x,y,angle,r/34,r/34,()=>veggieArt.cut(c,i,1));
+      return;
+    }
     at(x,y,angle,r/29,r/29,()=>{
       function disk(rad,top,bottom,edge,w=1.65){
         return ellipse(0,0,rad,rad*.96,grad(-7,-25,6,25,top,bottom),edge,w);

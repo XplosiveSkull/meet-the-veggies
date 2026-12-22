@@ -1,6 +1,6 @@
 'use strict';
 
-// The learning journey: the twenty friends laid out as a course of four units.
+// The learning journey: all twenty-eight friends laid out across six units.
 // Every friend is one lesson, and every lesson is four steps the book already
 // offers — hear the story, look inside, dance together and say the name.
 // Ticking them is remembered on the device; nothing in the course is locked.
@@ -8,7 +8,7 @@ function learningCourse($,lib,say,onSpeak,hooks){
  const PER_UNIT=5;
  const STEPS=['listen','inside','dance','name'];
  // Where a friend grows, for the review's growing question.
- const SOIL=[0,1,3,7,9,12,17,20,21,22],VINE=[8,10,19,23];
+ const SOIL=[0,1,3,7,9,12,17];
  const dialog=$('course'),mapView=$('course-map-view'),lessonView=$('course-lesson-view'),reviewView=$('course-review-view'),certView=$('course-cert-view');
  const fill=(text,values)=>String(text??'').replace(/\{(\w+)\}/g,(_,key)=>values[key]??'');
  const units=Math.ceil(lib.length/PER_UNIT);
@@ -155,7 +155,7 @@ function learningCourse($,lib,say,onSpeak,hooks){
   $('cert-open').setAttribute('aria-label',w.certOpen);
  }
  // The cream paper certificate: the day, the child's own name, a garland of the
- // twenty painted friends and a gold seal.
+ // twenty-eight painted friends and a gold seal.
  function certDate(){
   const stamp=hooks.certificate?.()?.date||Date.now();
   const d=new Date(stamp);
@@ -253,10 +253,10 @@ function learningCourse($,lib,say,onSpeak,hooks){
    })),pickReview);
    onSpeak?.(w.reviewAskName);
   }else if(item.kind==='grow'){
-   const place=SOIL.includes(item.id)?'soil':'vine';
+   const place=SOIL.includes(item.id)?'soil':'above';
    reviewChoices(w.reviewAskGrow,[
     {label:w.whereSoil,right:place==='soil',answer:w.whereSoil},
-    {label:w.whereVine,right:place==='vine',answer:w.whereVine}
+    {label:w.whereAbove,right:place==='above',answer:w.whereAbove}
    ],pickReview);
    onSpeak?.(w.reviewAskGrow.replace('{name}',name));
   }else{

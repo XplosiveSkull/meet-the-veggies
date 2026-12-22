@@ -1091,13 +1091,13 @@ function move(a,t){
   const count=(playing&&!group?since:Math.max(0,groupAge))/beat, step=count%1,side=sin(PI*count);
   const hop=arch(step,.14,.69);
   const groove=k*side,hopSize=[16,22,10,6,13,19,12,16,21,23,10,12,
-   14,18,12,16,20,15,16,14][id];
+   14,18,12,16,20,15,16,14,13,15,12,17,18,16,11,15][id];
   let tilt=[.048,.109,-.044,-.07,-.11,-.12,-.082,.10,.092,-.06,-.082,.064,
-   .05,-.08,.07,-.05,.06,-.09,.08,-.07][id]+.031*swing;
+   .05,-.08,.07,-.05,.06,-.09,.08,-.07,.07,-.06,.08,-.04,.03,-.04,.06,-.03][id]+.031*swing;
   let stretch=.012*breath+.006*startPose*sin(phase*.5)+k*(.035*hop-.055*hold(step,.77,.11,.91,.09));
   let shift=0,lift=k*hop*hopSize,turn=0;
   tilt+=groove*[.14,.18,-.17,.12,.22,-.21,.13,-.15,.15,.11,-.19,.16,
-   .13,-.15,.14,-.13,.15,-.16,.18,-.14][id];
+   .13,-.15,.14,-.13,.15,-.16,.18,-.14,.14,-.12,.15,-.12,.16,-.14,.12,-.16][id];
   const action=hold(age,0,.2,1.85,.46)*amount;
   const p={};
   let dx=(a.focusX||0)*1.6+startPose*sin(phase*.54)*.6,dy=(a.focusY||0)+.52*breath;
@@ -1922,10 +1922,42 @@ function bitterGourd(){
   });
   face(100,160,38,'happy','smile','#2b4d16',-.03,'lift');
 }
+// New friends use the same freshly painted botanical portraits as the printed
+// plates, with a small animated body, waving leaf-arms and their own face.
+function paintedFriend(id,name,tempo){
+  const colors={
+    24:['#b8d86c','#75a33b','#3f702d','#2d5424'],25:['#b8d971','#72a746','#3a7134','#28542c'],
+    26:['#a8cb6d','#5c9145','#35643a','#284f30'],27:['#c5d98a','#789a50','#41653a','#304d2f']
+  }[id];
+  const tone=colors[2],edge=colors[3],leafPalette=id===26?2:id===27?5:0;
+  character(name,tempo,id,100,246,1);
+  foot(84,216,-1,.24,colors[0],edge,1.04,.8);
+  foot(116,216,1,-.22,colors[0],edge,1.04,.8);
+  layer('leafL',91,92,[24,28,120,145],()=>leaf(81,103,38,20,-.68,leafPalette,.25),.83);
+  layer('leafR',109,90,[80,24,177,144],()=>leaf(119,98,39,20,.63,leafPalette,.3),.8);
+  layer('armL',63,162,[16,132,95,205],()=>{
+    wash('M72 153Q42 165 29 140Q22 126 17 137Q11 151 27 166Q45 182 78 177',
+      grad(28,136,54,180,colors[0],colors[1],tone),edge,1.75,()=>{
+        stroke('M22 136L24 143M18 140L20 146M38 169Q52 176 64 174',edge,.95);
+      });
+  },.82);
+  layer('armR',137,160,[119,128,190,204],()=>{
+    wash('M132 153Q164 149 176 176Q183 193 170 190Q165 189 161 182Q154 165 130 170',
+      grad(150,146,166,188,colors[0],colors[1],tone),edge,1.75,()=>{
+        stroke('M170 188L170 183M176 187L175 182M160 159L157 166',edge,.95);
+      });
+  },.76);
+  fixed([24,34,176,238],()=>c.drawImage(veggieArt.character(id),30,35,140,202));
+  face(100,153,38,'happy',id===24||id===27?'smile':'laugh',tone,-.03,'lift');
+}
+function ridgeGourd(){paintedFriend(24,'Ridge Gourd',1.02)}
+function snakeGourd(){paintedFriend(25,'Snake Gourd',1.04)}
+function clusterBeans(){paintedFriend(26,'Cluster Beans',.96)}
+function broadBeans(){paintedFriend(27,'Broad Beans',1)}
 // The book order differs from the order of solos in the original garden.
 const creators=[carrot,radish,broccoli,sweetPotato,leek,eggplant,fennel,roundRadish,tomato,onion,peas,corn,
  potato,cucumber,cabbage,cauliflower,pumpkin,beetroot,okra,gourd,
- spinach,drumstick,chilli,bitterGourd];
+ spinach,drumstick,chilli,bitterGourd,ridgeGourd,snakeGourd,clusterBeans,broadBeans];
 const cast=new Map(),g=canvas.getContext('2d');
 const scenes=sketchScenes(g,{at,stroke,paint,grad,ellipse,wash,flower,clamp,ease,mix,hold,arch,settle});
 const still=matchMedia('(prefers-reduced-motion: reduce)');

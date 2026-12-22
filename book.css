@@ -632,9 +632,9 @@ button:not(.tab):active{scale:.94}
  #where-grow *{scroll-behavior:auto;animation:none!important;transition:none!important}
 }
 
-/* The sticker page: twenty painted pots standing on two paper shelves. */
+/* The sticker page: painted pots standing on paper shelves. */
 #pots{
- position:relative;overflow:hidden;border:.45rem solid #385d34;color:var(--ink);
+ position:relative;overflow:auto;border:.45rem solid #385d34;color:var(--ink);
  border-radius:2rem;box-shadow:0 1rem 3rem #23402d77;background:var(--book) 23% 44% / 480% 170%;
  width:min(92vw,60vh,660px);max-height:94svh;
  padding:clamp(12px,2.2vmin,26px) clamp(12px,2.2vmin,26px) clamp(10px,2vmin,22px)
@@ -723,7 +723,7 @@ button:not(.tab):active{scale:.94}
  .guess-turn{font-size:clamp(14px,3.8vw,20px);padding:.3em .9em}
 }
 
-/* The learning journey: the twenty friends laid out as a course of four units,
+/* The learning journey: the twenty-eight friends laid out as a course of six units,
    every friend one lesson with four steps taken from the book itself. */
 .course-open{
  display:flex;align-items:center;justify-content:center;gap:.5vmin;padding:.42em 1.4em;border-radius:100px;
@@ -840,7 +840,7 @@ button:not(.tab):active{scale:.94}
 .course-choice-pic{display:block;width:clamp(38px,7vmin,64px);aspect-ratio:1.125;margin:0 auto .2em;background-repeat:no-repeat;mix-blend-mode:multiply}
 #review-picture[hidden]{display:none}
 #review-again{margin:clamp(6px,1.2vmin,12px) auto 0}
-/* The course certificate: cream paper, a garland of the twenty friends, a seal. */
+/* The course certificate: cream paper, a garland of all twenty-eight friends. */
 .course-cert-open{
  display:flex;align-items:center;justify-content:center;gap:.5vmin;margin:clamp(10px,1.8vmin,20px) auto 0;
  padding:.4em 1.4em;border-radius:100px;font-size:clamp(15px,2.6vmin,26px);line-height:1.15;

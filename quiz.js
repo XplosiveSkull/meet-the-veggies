@@ -84,7 +84,12 @@ function nameQuiz($,lib,say,onSpeak,onCorrect){
   function start(){
    clearTimeout(timer);
    round=correct=0;
-   turn=Array.from({length:ROUNDS},(_,i)=>i%lib.length).sort(()=>Math.random()-.5);
+   turn=Array.from({length:lib.length},(_,i)=>i);
+   for(let i=turn.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [turn[i],turn[j]]=[turn[j],turn[i]];
+   }
+   turn=turn.slice(0,ROUNDS);
    $('quiz-play').hidden=false;
    $('quiz-score').hidden=true;
    showRound();
